@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gailun Zeng (曾善伦) | PhD Candidate at HKBU</title>
+  <meta name="description" content="Gailun Zeng is a Ph.D. candidate at Hong Kong Baptist University working on LLM post-training, agentic RL, multimodal models, and AI agents.">
+  <meta name="author" content="Gailun Zeng">
+  <link rel="icon" type="image/webp" href="assets/001-1.webp">
+  <meta name="theme-color" content="#173f59">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.4/css/academicons.min.css">
+  <style>
+    :root {
+      --text: #494e52;
+      --muted: #7a8288;
+      --link: #224b8d;
+      --link-hover: #183564;
+      --rule: #f2f3f3;
+      --rule-dark: #e5e7e8;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Crimson Pro", Georgia, serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    a { color: var(--link); text-decoration: underline; }
+    a:hover { color: var(--link-hover); }
+    strong, b { font-weight: 600; color: inherit; }
+
+    /* ---------- Masthead ---------- */
+    .masthead {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .masthead__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.6em 1.2em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+    .brand:hover { color: var(--muted); }
+    .masthead nav { display: flex; gap: 1.4em; }
+    .masthead nav a {
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .masthead nav a:hover { color: #5d6368; }
+
+    /* ---------- Layout ---------- */
+    #main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5em 1.2em 3em;
+      display: flex;
+      gap: 3em;
+      align-items: flex-start;
+    }
+    .sidebar {
+      width: 24%;
+      min-width: 240px;
+      position: sticky;
+      top: 72px;
+      flex-shrink: 0;
+    }
+    .page {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* ---------- Sidebar / author ---------- */
+    .author__avatar {
+      width: 62%;
+      max-width: 210px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      border: 1px solid var(--rule-dark);
+    }
+    .author__name {
+      font-size: 24px;
+      font-weight: 500;
+      margin: 0.7em 0 0.15em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .author__name small {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .author__bio {
+      margin: 0.4em 0 0.9em;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .btn--inverse {
+      display: inline-block;
+      background: #2f3239;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 0.35em 1.1em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 0.8em;
+    }
+    .btn--inverse:hover { background: #173f59; color: #fff; }
+    .author__urls {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 15px;
+    }
+    .author__urls li { margin: 0.25em 0; }
+    .author__urls a { text-decoration: none; }
+    .author__urls a:hover { text-decoration: underline; }
+    .icon-pad-right { margin-right: 0.55em; width: 1.1em; text-align: center; color: var(--muted); }
+
+    /* ---------- Content sections ---------- */
+    .page__title {
+      font-size: 25px;
+      font-weight: 500;
+      margin: 0.2em 0 0.5em;
+      padding-bottom: 0.5em;
+      border-bottom: 1px solid var(--rule);
+      line-height: 1.1;
+    }
+    .page__content h1 {
+      font-size: 25px;
+      font-weight: 500;
+      margin: 1em 0 0.5em;
+      padding-bottom: 0.5em;
+      border-bottom: 1px solid var(--rule);
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .page__content p { margin: 0.6em 0; }
+    .page__content ul { margin: 0.5em 0; padding-left: 1.35em; }
+    .page__content li { margin-bottom: 0.5em; }
+
+    /* Publications */
+    .pub { margin-bottom: 1.1em; padding-left: 1.35em; text-indent: -1.35em; }
+    .pub:last-child { margin-bottom: 0; }
+    .pub-note { color: var(--muted); font-size: 15px; }
+
+    /* Experience entries */
+    .entry { margin-bottom: 1em; }
+    .entry .entry-head { display: flex; justify-content: space-between; gap: 1em; flex-wrap: wrap; }
+    .entry .entry-date { color: var(--muted); white-space: nowrap; }
+    .entry .entry-sub { color: var(--text); }
+    .entry ul { margin-top: 0.3em; }
+
+    /* Honors two-column */
+    .honors { columns: 2; column-gap: 2.5em; }
+    .honors li { break-inside: avoid; }
+
+    /* Footer */
+    .page__footer {
+      border-top: 1px solid var(--rule);
+      background: var(--bg);
+    }
+    .page__footer .inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.2em;
+      display: flex;
+      justify-content: space-between;
+      gap: 1em;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .page__footer a { color: var(--muted); text-decoration: none; }
+    .page__footer a:hover { color: var(--text); }
+    .footer-links { display: flex; gap: 1.2em; }
+
+    /* Responsive */
+    @media (max-width: 1023px) {
+      #main { flex-direction: column; gap: 1em; }
+      .sidebar { position: static; width: 100%; min-width: 0; }
+      .author__avatar { width: 150px; }
+      .honors { columns: 1; }
+      .masthead__inner { padding: 0.6em 1em; }
+      .masthead nav { gap: 1em; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead__inner">
+    <a class="brand" href="#">Gailun Zeng</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#publications">Research</a>
+      <a href="assets/gailun_cv.pdf">Resume</a>
+    </nav>
+  </div>
+</div>
+
+<div id="main">
+
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar">
+    <div itemscope itemtype="http://schema.org/Person">
+      <img class="author__avatar" src="assets/001-1.webp" alt="Gailun Zeng">
+      <h3 class="author__name" itemprop="name">
+        Gailun Zeng
+        <small>曾善伦</small>
+      </h3>
+      <p class="author__bio" itemprop="description">
+        Ph.D. Candidate at HKBU NLP Group, working on LLM post-training, agentic RL, and multimodal AI agents.
+      </p>
+      <a class="btn--inverse" href="mailto:gailun_zeng@u.nus.edu"><i class="fas fa-envelope icon-pad-right"></i>Follow</a>
+      <ul class="author__urls">
+        <li><i class="fas fa-location-dot icon-pad-right" aria-hidden="true"></i>Hong Kong</li>
+        <li><i class="fas fa-building-columns icon-pad-right" aria-hidden="true"></i>HKBU NLP Group</li>
+        <li>
+          <a href="mailto:gailun_zeng@u.nus.edu"><i class="fas fa-envelope icon-pad-right" aria-hidden="true"></i>Email</a>
+        </li>
+        <li>
+          <!-- TODO: 替换为你的 Google Scholar 主页链接 -->
+          <a href="#"><i class="ai ai-google-scholar icon-pad-right" aria-hidden="true"></i>Google Scholar</a>
+        </li>
+        <li>
+          <a href="assets/gailun_cv.pdf"><i class="fas fa-file-pdf icon-pad-right" aria-hidden="true"></i>CV</a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ============ Content ============ -->
+  <article class="page">
+    <header>
+      <h1 class="page__title">Gailun Zeng</h1>
+    </header>
+
+    <section class="page__content">
+
+      <h1 id="about">☀️About Me</h1>
+      <p>
+        I am <strong>Gailun Zeng</strong> (曾善伦), a Ph.D. candidate in Computer Science and Technology at
+        <a href="https://www.hkbu.edu.hk/">Hong Kong Baptist University</a>, working with
+        Prof. <a href="https://scholar.google.com/citations?user=lljLdDcAAAAJ">Jianxiong Guo</a>,
+        Prof. <a href="https://scholar.google.com/citations?user=f_91zmcAAAAJ">Tian Wang</a>, and
+        Prof. <a href="https://scholar.google.com/citations?user=78Jby0EAAAAJ">Jing Ma</a>. I received my M.S. in
+        Mechanical Engineering from the
+        <a href="https://www.nus.edu.sg/">National University of Singapore</a> (advised by
+        Prof. <a href="https://scholar.google.com/citations?user=EIk6Z1MAAAAJ">Lei Shen</a>) and my B.Eng. in
+        Mechanical Engineering (Mechatronics, Double First-Class major) from
+        <a href="https://www.shu.edu.cn/">Shanghai University</a>.
+      </p>
+      <p>
+        Now, I focus on <strong>Physical AI</strong>. Leveraging my interdisciplinary background spanning
+        <em>mechanical engineering (B.Eng. &amp; M.S.)</em> and <em>computer science (Ph.D.)</em>, I aim to improve
+        the capabilities of foundation models in <strong>AI4S</strong> and <strong>AI4Engineering</strong>,
+        specifically including long-horizon agentic tasks (e.g., Terminal-Bench-Science).
+      </p>
+
+      <h1>🔬Research Interests</h1>
+      <ul>
+        <li>
+          <strong>LLM Post-training &amp; Agentic RL:</strong>
+          Model post-training: constructing mid/post-training SFT data and RL training; agentic RL (mainly in AI4S
+          and AI4E): including environment construction, ultra-long trajectory research, long-horizon agentic
+          benchmark construction, SFT cold start, curriculum learning, and agentic RL training.
+        </li>
+        <li>
+          <strong>Multimodal Models &amp; Computer-Use / Multimodal Agents:</strong>
+          Multimodal content understanding, multi-agent reasoning, and GUI (computer-use) agents.
+         </span>
+        </li>
+      </ul>
+
+      <h1>📢Current Highlights</h1>
+      <ul>
+        <li>
+          <strong>[2026.12]</strong> 🎉 My first-author paper <em>MemeAegis</em> is <strong>accepted to AAAI
+          2027</strong> (CCF-A)!
+        </li>
+        <li>
+          <strong>[2026.11]</strong> I joined <strong>Neo Lab</strong> as an Agentic Post-training Algorithm Research
+          Intern, working on long-horizon agentic post-training for AI4S (e.g., Terminal-Bench-Science).
+        </li>
+        <li>
+          <strong>[2026.7]</strong> I joined <strong>Tencent Yuanbao</strong> as a Mid/Post-training Algorithm
+          Research Intern, working on Teacher LLM post-training for search.
+        </li>
+        <li>
+          <strong>[2025.8]</strong> My first-author paper <em>MM-Critic</em> is accepted to
+          <strong>EMNLP 2025 (Findings)</strong> (CCF-B).
+        </li>
+      </ul>
+
+      <h1>📚Academic Experience</h1>
+      <ul>
+        <li>Visiting Scholar, HKBU NLP Group, Hong Kong <span class="entry-date">[2025.02 – 2026.02]</span></li>
+        <li>
+          Ph.D. in Computer Science and Technology, Hong Kong Baptist University
+          <span class="entry-date">[2022.09 – Present]</span><br>
+          <span class="pub-note">Advisors: Jianxiong Guo, Tian Wang, Jing Ma</span>
+        </li>
+        <li>
+          M.S. in Mechanical Engineering, National University of Singapore
+          <span class="entry-date">[2021.08 – 2022.06]</span><br>
+          <span class="pub-note">Advisor: Lei Shen</span>
+        </li>
+        <li>International Exchange Student, NUS (Suzhou) Research Institute <span class="entry-date">[2020.09 – 2021.06]</span></li>
+        <li>
+          B.Eng. in Mechanical Engineering (Mechatronics, Double First-Class major), Shanghai University
+          <span class="entry-date">[2017.09 – 2021.06]</span><br>
+          <span class="pub-note">GPA Ranking: 10/164</span>
+        </li>
+      </ul>
+
+      <h1 id="publications">📑Selected Publications</h1>
+      <p class="pub-note">(* indicates equal contribution)</p>
+      <ul>
+        <li class="pub">
+          <strong>MemeAegis: Agentic Reasoning over Harmful Associations for Controllable Meme Detoxification</strong><br>
+          <strong>Gailun Zeng</strong>, Hongzhan Lin, Ziyang Luo, et al.<br>
+          <em>AAAI 2027</em> (CCF-A)<br>
+          Reframes controllable meme detoxification as harmful-association intervention, and proposes an agentic
+          harness built on association analysis, minimal-edit planning, and an execution–critique loop, achieving
+          leading performance on both attack recognition and attack correction across three public benchmarks.
+          &nbsp;[<a href="https://memeaegis.github.io/">Paper</a>]&nbsp;[<a href="https://memeaegis.github.io/">Code</a>]
+        </li>
+        <li class="pub">
+          <strong>MM-Critic: A Holistic Evaluation of Large Multimodal Models as Multimodal Critique</strong><br>
+          <strong>Gailun Zeng</strong>, Ziyang Luo, Hongzhan Lin, Jing Ma, et al.<br>
+          <em>EMNLP 2025 (Findings)</em> (CCF-B)<br>
+          Led the construction of a multimodal critique benchmark with 4,000+ samples that systematically evaluates
+          mainstream models across basic assessment, error identification, and critical judgment, building the bridge
+          between multimodal understanding and evaluation capabilities.
+          &nbsp;[<a href="https://aclanthology.org/2025.findings-emnlp.733.pdf">Paper</a>]
+        </li>
+      </ul>
+
+      <h1>🏅Honors and Awards</h1>
+      <ul class="honors">
+        <li>Second Prize of Outstanding Paper Achievement Award, Guangdong Computer Federation (2026)</li>
+        <li>Research Performance Award, Department of Computer Science, HKBU (2026)</li>
+        <li>Outstanding Graduation Design (Thesis) Award, Shanghai University (2021)</li>
+        <li>Academic Scholarship (Second Class), Shanghai University (2019–2020)</li>
+        <li>Hezong Welding Scholarship (First Prize) (2018–2019)</li>
+        <li>"Model Student" of the Department of Precision Mechanical Engineering, Shanghai University (2019–2020)</li>
+      </ul>
+
+      <h1>💼Industry Experience</h1>
+      <div class="entry">
+        <div class="entry-head">
+          <span><strong>Neo Lab</strong> — Agentic Post-training Algorithm Research Intern</span>
+          <span class="entry-date">2026.11 – Present</span>
+        </div>
+        <div class="entry-sub"><em>Long-horizon Agentic Post-training · AI4S (e.g., TB-Science)</em></div>
+        <ul>
+          <li>
+            Participated in the full agentic post-training pipeline for Terminal-Bench-Science (TB-S): case-by-case
+            task decomposition, exploration of ultra-long trajectory data distillation and synthesis, training sandbox
+            construction, SFT cold-start curriculum learning, and agentic RL to improve model performance.
+          </li>
+          <li>
+            Led the exploration of long-horizon agentic engineering tasks: constructed a similar but more
+            comprehensive internal benchmark based on the engineering branch of TB-S, built sandbox environments, and
+            conducted training explorations.
+          </li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <span><strong>Tencent Yuanbao</strong> — Mid/Post-training Algorithm Research Intern</span>
+          <span class="entry-date">2026.07 – 2026.11</span>
+        </div>
+        <div class="entry-sub"><em>General Search Algorithm Center · Post-training for Search</em></div>
+        <ul>
+          <li>
+            Teacher LLM post-training &amp; evaluation loop: participated in the post-training of a Query–Document
+            satisfaction-assessment Teacher LLM (122B) for Tencent Yuanbao; iterated on benchmarks and evals with the
+            annotation team around multi-dimensional criteria (e.g., authority, relevance) and complex SOPs, closing
+            the loop over real data processing, eval construction, and model training.
+          </li>
+          <li>
+            Mid-training / SFT data mining: filtered billion-scale corpora and constructed fine-grained
+            Chain-of-Thought data by decomposing overall satisfaction into localizable sub-dimensional evidence;
+            formed high-quality supervision data for the mid-training stage of the Teacher LLM via hard-example mining
+            and dimension-driven evolution.
+          </li>
+          <li>
+            GRPO &amp; fine-grained credit assignment: designed an improved token-level differential supervision
+            method, strengthening credit assignment between local scoring evidence and the final reward.
+          </li>
+        </ul>
+      </div>
+
+      <h1>📝Professional Services</h1>
+      <ul>
+        <li>
+          Reviewer: AAAI, ACL ARR, CIKM, TMC, and other international conferences and journals.
+        </li>
+        <li>
+          Teaching Assistant: DS 4023 Machine Learning (Fall 2022/23/24); MATH 2003 Discrete Structures
+          (Spring 2023/24).
+        </li>
+      </ul>
+
+    </section>
+  </article>
+</div>
+
+<div class="page__footer">
+  <div class="inner">
+    <span>&copy; 2026 Gailun Zeng &middot; HKBU NLP Group &middot; Hong Kong</span>
+    <nav class="footer-links">
+      <a href="mailto:gailun_zeng@u.nus.edu">gailun_zeng@u.nus.edu</a>
+      <a href="assets/gailun_cv.pdf">CV</a>
+      <!-- TODO: 替换为你的 Google Scholar 主页链接 -->
+      <a href="#">Google Scholar</a>
+    </nav>
+  </div>
+</div>
+
+</body>
+</html>
